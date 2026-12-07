@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pl" data-plik="oba">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Instrukcja arkuszy wypłat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  instrukcja dla menedżerki gabinetu: spokojna, konkretna, życzliwa
+   IDEA   strona zachowuje się jak sam arkusz: jego legenda kolorów, zakładki arkusza jako nawigacja, żółte pola = to, co robisz
+   PICTURE okno Arkuszy z otwartym menu Gabinet, żółtym kalendarzem i prawdziwym panelem Pomoc, z numerami
+   COLOUR biel, granat arkusza #1f3764, żółte pole #fff2cc, czerwień „sprawdź” #9c0006, szarość „liczy się samo”
+   TYPE   Roboto Flex do tytułów i tekstu (rodzina z Arkuszy Google)
+   LAYOUT tytuł z przełącznikiem plików; okno 2/3 i objaśnienia 1/3; poniżej 1000px jedno pod drugim */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d121c);--ink:light-dark(#1a2231,#e6eaf2);--mut:light-dark(#556074,#a6b0c2);--line:light-dark(#e0e4eb,#283046);--soft:light-dark(#f4f6f9,#151c2b);--navy:light-dark(#1f3764,#a9c2f2);--navyS:light-dark(#1f3764,#2b4a86);--band:light-dark(#1f3764,#14244a);--y:light-dark(#fff2cc,#41381b);--yb:light-dark(#e3cc80,#6d5c27);--yi:light-dark(#4a3800,#ffe6a0);--g:light-dark(#f1f1f1,#252c3b);--red:light-dark(#9c0006,#ff9da3);--redb:light-dark(#f4cccc,#4b1e24);--off:light-dark(#bebebe,#3c424e);--blue:light-dark(#dbe7f5,#1d3253)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Roboto Flex",Roboto,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,32px);margin:0 0 10px;font-weight:720}
+img{max-width:100%;height:auto;display:block}
+b,strong{font-weight:650}
+.scroll{overflow-x:auto}
+[data-plik=L] [data-f=A],[data-plik=L] [data-f=A1],[data-plik=A] [data-f=L],[data-plik=oba] [data-f=A1]{display:none!important}
+[data-plik=L] .tag,[data-plik=A] .tag{display:none}
+.sciezka{display:inline;padding:1px 7px;border:1px solid var(--line);border-radius:5px;background:var(--soft);font-weight:600;white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:0;vertical-align:3px;background:var(--blue);color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.pasek{background:var(--bg);border-bottom:1px solid var(--line)}
+.pasek.przyklejony{position:sticky;top:0;z-index:5}
+.pasek-in{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding:8px max(5vw,16px) 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 24px}
+.zakladki{display:flex;gap:2px;scrollbar-width:none}
+.zakladki::-webkit-scrollbar{display:none}
+.zakladki a{flex:none;padding:10px 14px 11px;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;color:var(--mut);text-decoration:none;font-size:14px;font-weight:550}
+.zakladki a:hover{color:var(--ink);background:var(--soft)}
+.zakladki a.on{color:var(--navy);background:var(--soft);border-color:var(--line);box-shadow:inset 0 3px 0 var(--navyS)}
+.prawo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:8px}
+.przelacznik{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
+.przelacznik button{font:inherit;font-size:14px;font-weight:550;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:none;color:var(--mut);cursor:pointer}
+.przelacznik button[aria-pressed=true]{background:var(--navyS);color:#fff}
+@media(max-width:767px){.zakladki{flex-wrap:wrap;gap:6px;overflow:visible;padding-bottom:4px}.zakladki a{padding:7px 12px;border:1px solid var(--line);border-radius:999px}.zakladki a.on{box-shadow:none}}
+.przelacznik button:focus-visible,.zakladki a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media(max-width:600px){.prawo{width:100%}.przelacznik{width:100%}.przelacznik button{flex:1;padding:0 8px}}
+</style>
+<nav class="pasek" aria-label="Części instrukcji">
+  <div class="pasek-in">
+    <div class="zakladki scroll">
+      <a href="#start">Co gdzie jest</a>
+      <a href="#miesiac">Miesiąc</a>
+      <a href="#na-co-dzien">Na co dzień</a>
+      <a href="#kiedy">Zmiany</a>
+      <a href="#samo">Robi się samo</a>
+      <a href="#problemy">Gdy coś nie tak</a>
+    </div>
+    <div class="prawo">
+      <div class="przelacznik" role="group" aria-label="Pokaż instrukcję dla pliku">
+        <button type="button" data-v="oba" aria-pressed="true">Oba pliki</button>
+        <button type="button" data-v="L" aria-pressed="false" aria-label="Tylko Wypłaty lekarzy">Lekarze</button>
+        <button type="button" data-v="A" aria-pressed="false" aria-label="Tylko Wypłaty asystentek">Asystentki</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+.start{padding-top:clamp(24px,3.4vw,48px);padding-bottom:clamp(28px,4vw,52px)}
+.glowa{display:grid;gap:18px 48px;margin-bottom:26px}
+@media(min-width:1000px){.glowa{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}}
+h1{font-size:clamp(32px,4.2vw,46px);margin:0 0 12px;font-weight:780}
+.lead{max-width:62ch;margin:0;font-size:17px;color:var(--mut)}
+.lead b{color:var(--ink)}
+.pliki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:420px){.pliki{grid-template-columns:1fr}}
+.plik{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:14.5px;line-height:1.45;color:var(--mut);transition:border-color .2s,box-shadow .2s}
+.plik b{display:block;margin-bottom:3px;font-size:16px;color:var(--ink)}
+.plik .zielony{display:inline-block;width:12px;height:15px;margin-right:7px;border-radius:2px;background:#0f9d58;vertical-align:-1px}
+[data-plik=L] .plik[data-k=L],[data-plik=A] .plik[data-k=A]{border-color:var(--navyS);box-shadow:inset 0 0 0 1px var(--navyS)}
+.mapa{display:grid;gap:26px}
+.ekran{position:relative;margin:0;width:100%;aspect-ratio:1120/440;overflow:hidden;border:1px solid light-dark(#d9dde4,#3a4258);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(10,20,40,.08),0 10px 30px rgba(20,35,70,.13)}
+.ekran-in{position:absolute;top:0;left:0;width:1120px;height:440px;transform:scale(var(--k,1));transform-origin:0 0;font:12px/1.2 Roboto,Arial,sans-serif;color:#202124;color-scheme:light}
+.ekran-in>*{position:absolute}
+.e-ikona{left:14px;top:9px;width:24px;height:32px;border-radius:3px;background:#0f9d58;box-shadow:inset 0 0 0 5px #0f9d58,inset 0 0 0 6px #fff}
+.e-ikona::after{content:"";position:absolute;left:6px;right:6px;top:12px;bottom:8px;background:linear-gradient(#fff,#fff) 50% 0/1.5px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 1.5px no-repeat}
+.e-nazwa{left:50px;top:8px;font-size:17px;color:#1f1f1f}
+.e-menu{left:44px;top:33px;display:flex;font-size:13px}
+.e-menu span{padding:3px 7px;border-radius:4px}
+.e-menu .on{background:#d3e3fd;color:#041e49}
+.e-narz{left:10px;top:62px;width:1100px;height:30px;border-radius:15px;background:#edf2fa}
+.e-narz i{position:absolute;top:9px;height:12px;border-radius:3px;background:#c4cbd6}
+.e-ark{left:0;top:98px;width:820px;height:302px;overflow:hidden;border-top:1px solid #dadce0}
+.e-t{border-collapse:collapse;table-layout:fixed;width:820px;font-size:11px}
+.e-t th,.e-t td{height:22px;padding:0 5px;border:1px solid #e2e3e3;white-space:nowrap;overflow:hidden;text-overflow:clip;text-align:left;font-weight:400}
+.e-t tr:first-child th{height:18px;background:#f8f9fa;color:#5f6368;text-align:center;font-size:10.5px}
+.e-t th{background:#f8f9fa;color:#5f6368;text-align:center;font-size:10.5px}
+.e-t .tyt{font-size:14px;font-weight:700;color:#1f3764}
+.e-t .y{background:#fff2cc;text-align:right}
+.e-t .gr{background:#f1f1f1;font-weight:700;text-align:center}
+.e-t .n{background:#d9e1f2;color:#1f3764;font-weight:700;text-align:center;white-space:normal;line-height:1.15}
+.e-t .w,.e-t .w td{background:#bebebe;color:#3d3d3d}
+.e-t .r{background:#f4cccc!important;color:#9c0006!important;text-align:right}
+.e-t .c{text-align:center}
+.e-t .dz{text-align:center;font-weight:700}
+.e-t .lk{color:#1f3764;font-weight:700;text-decoration:underline}
+.e-t .cz{color:#9c0005;font-weight:700}
+.e-t .ch{padding:2px 3px}
+.e-t .ch span{display:block;height:16px;line-height:16px;border:1px solid #c8c8c8;text-align:center;font-size:10px}
+.nota{position:relative}
+.nota::after{content:"";position:absolute;top:0;right:0;border-left:7px solid transparent;border-top:7px solid #000}
+.e-karty{left:0;top:400px;width:820px;height:40px;display:flex;align-items:stretch;gap:2px;padding-left:12px;background:#f8f9fa;border-top:1px solid #dadce0;font-size:12.5px;color:#444}
+.e-karty span{display:flex;align-items:center;padding:0 14px}
+.e-karty .ik{padding:0 9px;font-size:16px;color:#5f6368}
+.e-karty .on{background:#e1e9f7;color:#0b57d0;font-weight:700;border-radius:0 0 6px 6px}
+.e-bok{left:820px;top:98px;width:300px;height:342px;overflow:hidden;border-left:1px solid #dadce0;border-top:1px solid #dadce0;background:#fff}
+.e-bok-t{display:flex;justify-content:space-between;align-items:center;height:42px;padding:0 12px;border-bottom:1px solid #e0e0e0;font-size:15px;color:#1f1f1f}
+.e-bok-t .x{font-size:20px;color:#5f6368}
+.e-bok img{width:300px;max-width:none;height:auto}
+.e-lista{left:559px;top:56px;width:258px;padding:6px 0;border-radius:6px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.12);font-size:12.5px;z-index:2}
+.e-lista div{padding:7px 18px 7px 22px;white-space:nowrap}
+.e-lista hr{margin:5px 0;border:0;border-top:1px solid #e3e3e3}
+.zn{width:28px;height:28px;margin:-14px 0 0 -14px;border:2px solid #fff;border-radius:50%;background:#1f3764;color:#fff;font:700 14px/24px Roboto,Arial,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:3}
+.objasnienia{list-style:none;margin:0;padding:0;display:grid;gap:16px 24px;counter-reset:o}
+@media(min-width:600px){.objasnienia{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:1000px){.objasnienia{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.objasnienia li{position:relative;padding-left:38px;counter-increment:o;font-size:15px;line-height:1.48;color:var(--mut)}
+.objasnienia li::before{content:counter(o);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--navyS);color:#fff;font-weight:700;font-size:14px;line-height:28px;text-align:center}
+.objasnienia b{display:block;margin-bottom:2px;font-size:16px;color:var(--ink)}
+.sw{display:inline-block;width:12px;height:12px;margin-right:6px;border:1px solid rgba(0,0,0,.25);border-radius:3px}
+.kol5{display:flex;flex-wrap:wrap;gap:2px 12px}
+.kol5 span{display:inline-flex;align-items:center;white-space:nowrap}
+.przyklad{margin:18px 0 0;font-size:13px;color:var(--mut)}
+</style>
+<main>
+<header class="band start" id="start">
+  <div class="wrap">
+    <div class="glowa">
+      <div>
+        <h1>Wypłaty lekarzy i&nbsp;asystentek</h1>
+        <p class="lead">Dwa arkusze Google, jeden sposób pracy. Wpisujesz utarg i godziny, resztę liczy arkusz.</p>
+      </div>
+      <div class="pliki">
+        <div class="plik" data-k="L"><b><span class="zielony"></span>Wypłaty lekarzy</b>utarg, procenty, faktury</div>
+        <div class="plik" data-k="A"><b><span class="zielony"></span>Wypłaty asystentek</b>godziny, panoramy, sprzątanie</div>
+      </div>
+    </div>
+    <div class="mapa">
+      <figure class="ekran" aria-label="Okno arkusza z otwartym menu Gabinet i panelem Pomoc">
+        <div class="ekran-in" aria-hidden="true">
+          <div class="e-ikona"></div>
+          <div class="e-nazwa" data-f="L">Wypłaty lekarzy</div>
+          <div class="e-nazwa" data-f="A1">Wypłaty asystentek</div>
+          <div class="e-menu"><span>Plik</span><span>Edytuj</span><span>Widok</span><span>Wstaw</span><span>Formatuj</span><span>Dane</span><span>Narzędzia</span><span>Rozszerzenia</span><span>Pomoc</span><span class="on" id="gabinet">Gabinet</span></div>
+          <div class="e-narz"><i style="left:20px;width:46px"></i><i style="left:84px;width:30px"></i><i style="left:132px;width:64px"></i><i style="left:214px;width:22px"></i><i style="left:254px;width:90px"></i><i style="left:362px;width:40px"></i><i style="left:420px;width:70px"></i><i style="left:508px;width:28px"></i><i style="left:554px;width:28px"></i></div>
+
+          <div class="e-ark">
+            <table class="e-t" data-f="L">
+              <colgroup><col style="width:30px"><col style="width:34px"><col style="width:46px"><col span="8" style="width:88.75px"></colgroup>
+              <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
+              <tr><th>1</th><td colspan="5" class="tyt">Utarg lekarzy</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th>2</th><td></td><td></td><td colspan="2" class="ch"><span style="background:#fff2cc">Pole do wypełnienia</span></td><td class="ch"><span style="background:#f1f1f1">Liczy się samo</span></td><td class="ch"><span style="background:#f4cccc;color:#9c0006">Sprawdź dane</span></td><td class="ch"><span style="background:#bebebe;color:#3d3d3d">Dzień wolny</span></td><td></td><td></td><td></td></tr>
+              <tr><th>3</th><td></td><td></td><td colspan="2" class="gr">12.2026</td><td colspan="3" class="lk">Listopad czeka na dokończenie – otwórz plik</td><td></td><td></td><td></td></tr>
+              <tr><th>4</th><td></td><td></td><td colspan="4" class="n">CHIRURDZY</td><td colspan="4" class="n">ZACHO</td></tr>
+              <tr><th>5</th><td colspan="2" rowspan="2" class="n">Dzień</td><td colspan="2" class="n">Anna Nowak</td><td colspan="2" class="n">Tomasz Lewandowski</td><td rowspan="2" class="n nota">Agata<br>Kowalczyk</td><td rowspan="2" class="n">Michał<br>Dąbrowski</td><td rowspan="2" class="n">Jan<br>Wiśniewski</td><td rowspan="2" class="n">Ola<br>Kamińska</td></tr>
+              <tr><th>6</th><td class="n">Chirurgia</td><td class="n">Implanty</td><td class="n">Chirurgia</td><td class="n">Implanty</td></tr>
+              <tr><th>7</th><td class="dz">1</td><td class="c">wt</td><td class="y">2 400,00 zł</td><td class="y">1 800,00 zł</td><td class="y">950,00 zł</td><td class="y"></td><td class="y">1 120,00 zł</td><td class="y">680,00 zł</td><td class="y">1 310,00 zł</td><td class="y">420,00 zł</td></tr>
+              <tr><th>8</th><td class="dz">2</td><td class="c">śr</td><td class="y">1 650,00 zł</td><td class="y"></td><td class="y">1 300,00 zł</td><td class="y">2 100,00 zł</td><td class="y">870,00 zł</td><td class="y">1 040,00 zł</td><td class="y"></td><td class="y">980,00 zł</td></tr>
+              <tr><th>9</th><td class="dz">3</td><td class="c">czw</td><td class="y">3 100,00 zł</td><td class="y">900,00 zł</td><td class="y"></td><td class="y"></td><td class="y">1 260,00 zł</td><td class="y">760,00 zł</td><td class="y">640,00 zł</td><td class="y">1 150,00 zł</td></tr>
+              <tr><th>10</th><td class="dz">4</td><td class="c">pt</td><td class="y">980,00 zł</td><td class="y"></td><td class="y">1 450,00 zł</td><td class="y">1 200,00 zł</td><td class="y"></td><td class="y">1 180,00 zł</td><td class="y">890,00 zł</td><td class="y"></td></tr>
+              <tr><th>11</th><td class="dz">5</td><td class="c">sob</td><td class="y">1 200,00 zł</td><td class="y"></td><td class="y">600,00 zł</td><td class="y"></td><td class="y">940,00 zł</td><td class="y">520,00 zł</td><td class="y"></td><td class="y">700,00 zł</td></tr>
+              <tr class="w"><th>12</th><td class="dz">6</td><td class="c">niedz</td><td></td><td></td><td></td><td></td><td class="r">300,00 zł</td><td></td><td></td><td></td></tr>
+              <tr><th>13</th><td class="dz">7</td><td class="c">pon</td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
+              <tr><th>14</th><td class="dz">8</td><td class="c">wt</td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
+              <tr><th>15</th><td class="dz">9</td><td class="c">śr</td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
+              <tr><th>16</th><td class="dz">10</td><td class="c">czw</td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
+            </table>
+            <table class="e-t" data-f="A1">
+              <colgroup><col style="width:30px"><col style="width:34px"><col style="width:46px"><col style="width:70px"><col style="width:70px"><col style="width:36px"><col style="width:70px"><col style="width:70px"><col style="width:36px"><col style="width:70px"><col style="width:70px"><col style="width:36px"><col style="width:182px"></colgroup>
+              <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th></tr>
+              <tr><th>1</th><td colspan="5" class="tyt">Godziny asystentek</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th>2</th><td></td><td></td><td colspan="2" class="ch"><span style="background:#fff2cc">Pole do wypełnienia</span></td><td colspan="2" class="ch"><span style="background:#f1f1f1">Liczy się samo</span></td><td colspan="2" class="ch"><span style="background:#f4cccc;color:#9c0006">Sprawdź dane</span></td><td colspan="2" class="ch"><span style="background:#bebebe;color:#3d3d3d">Dzień wolny</span></td><td></td><td></td></tr>
+              <tr><th>3</th><td></td><td></td><td colspan="2" class="gr">11.2026</td><td colspan="6" class="cz">Listopad minął. Grudzień zaczniesz w menu Gabinet.</td><td></td><td></td></tr>
+              <tr><th>4</th><td></td><td></td><td colspan="9" class="n">UMOWA ZLECENIE</td><td></td></tr>
+              <tr><th>5</th><td colspan="2" rowspan="2" class="n">Dzień</td><td colspan="3" class="n">Marta Zielińska</td><td colspan="3" class="n nota">Natalia Krawczyk</td><td colspan="3" class="n">Zofia Mazur</td><td></td></tr>
+              <tr><th>6</th><td class="n">Od</td><td class="n">Do</td><td class="n">P</td><td class="n">Od</td><td class="n">Do</td><td class="n">P</td><td class="n">Od</td><td class="n">Do</td><td class="n">P</td><td></td></tr>
+              <tr class="w"><th>7</th><td class="dz">1</td><td class="c">niedz</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th>8</th><td class="dz">2</td><td class="c">pon</td><td class="y c">08:00</td><td class="y c">16:00</td><td class="y c">2</td><td class="y c">09:00</td><td class="y c">15:30</td><td class="y c"></td><td class="y c">12:00</td><td class="y c">20:00</td><td class="y c">1</td><td></td></tr>
+              <tr><th>9</th><td class="dz">3</td><td class="c">wt</td><td class="y c">08:00</td><td class="y c">15:00</td><td class="y c">1</td><td class="y c">08:30</td><td class="y c">16:30</td><td class="y c"></td><td class="y c">13:00</td><td class="y c">20:00</td><td class="y c">2</td><td></td></tr>
+              <tr><th>10</th><td class="dz">4</td><td class="c">śr</td><td class="y c">08:00</td><td class="y c">16:00</td><td class="y c"></td><td class="y c">09:00</td><td class="y c">15:00</td><td class="y c">1</td><td class="y c">12:00</td><td class="y c">19:30</td><td class="y c"></td><td></td></tr>
+              <tr><th>11</th><td class="dz">5</td><td class="c">czw</td><td class="y c">08:00</td><td class="y c">14:30</td><td class="y c">3</td><td class="r c">09:00</td><td class="r c"></td><td class="y c"></td><td class="y c">12:00</td><td class="y c">20:00</td><td class="y c"></td><td></td></tr>
+              <tr><th>12</th><td class="dz">6</td><td class="c">pt</td><td class="y c">08:00</td><td class="y c">16:00</td><td class="y c">1</td><td class="y c">08:00</td><td class="y c">16:00</td><td class="y c"></td><td class="y c">12:00</td><td class="y c">18:00</td><td class="y c"></td><td></td></tr>
+              <tr><th>13</th><td class="dz">7</td><td class="c">sob</td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td></td></tr>
+              <tr class="w"><th>14</th><td class="dz">8</td><td class="c">niedz</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th>15</th><td class="dz">9</td><td class="c">pon</td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td></td></tr>
+              <tr><th>16</th><td class="dz">10</td><td class="c">wt</td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td class="y c"></td><td></td></tr>
+            </table>
+          </div>
+
+          <div class="e-karty" data-f="L"><span class="ik">+</span><span class="ik">≡</span><span class="on">Kalendarz</span><span>Chirurdzy</span><span>Perio + Zacho</span><span>Zacho</span><span>Podsumowanie</span></div>
+          <div class="e-karty" data-f="A1"><span class="ik">+</span><span class="ik">≡</span><span class="on">Kalendarz</span><span>Sprzątanie</span><span>Stawki</span><span>Podsumowanie</span></div>
+
+          <div class="e-bok">
+            <div class="e-bok-t"><span data-f="L">Pomoc · Wypłaty lekarzy</span><span data-f="A1">Pomoc · Wypłaty asystentek</span><span class="x">×</span></div>
+            <img data-f="L" src="img/panel_L.webp" width="300" height="886" alt="">
+            <img data-f="A1" src="img/panel_A.webp" width="300" height="803" alt="">
+          </div>
+
+          <div class="e-lista">
+            <div>Dni wolne (kalendarz)…</div>
+            <div data-f="A1">Stały grafik sprzątania…</div>
+            <hr>
+            <div>Dodaj osobę…</div>
+            <div>Usuń osobę / cofnij usunięcie…</div>
+            <hr>
+            <div>Zacznij wpisywać nowy miesiąc…</div>
+            <div>Zamknij miesiąc (podsumowanie)…</div>
+            <div>Poprzednie miesiące…</div>
+            <hr>
+            <div>Pomoc – co mogę zrobić…</div>
+          </div>
+
+          <span class="zn" style="left:817px;top:64px">1</span>
+          <span class="zn" style="left:836px;top:255px">2</span>
+          <span class="zn" data-f="L" style="left:242px;top:281px">3</span>
+          <span class="zn" data-f="A1" style="left:444px;top:281px">3</span>
+          <span class="zn" style="left:110px;top:171px">4</span>
+          <span class="zn" style="left:66px;top:420px">5</span>
+        </div>
+      </figure>
+      <ol class="objasnienia">
+        <li><b>Menu Gabinet</b>wszystkie działania</li>
+        <li><b>Panel Pomoc</b>każda sytuacja krok po kroku</li>
+        <li><b>Kolory</b><span class="kol5"><span><i class="sw" style="background:#fff2cc"></i>wpisujesz</span><span><i class="sw" style="background:#f1f1f1"></i>liczy się samo</span><span><i class="sw" style="background:#f4cccc"></i>sprawdź</span><span><i class="sw" style="background:#bebebe"></i>dzień wolny</span><span><i class="sw" style="background:#dbe7f5"></i>ustawienia</span></span></li>
+        <li><b>Pole Miesiąc i napis</b>miesiąc zmienia tylko menu, napis prowadzi do pliku do dokończenia</li>
+        <li><b>Zakładki</b>wpisujesz w Kalendarzu, Podsumowanie idzie do PDF</li>
+      </ol>
+    </div>
+    <p class="przyklad">Nazwiska, kwoty i godziny na obrazkach są przykładowe.</p>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-arkusz" viewBox="0 0 48 60"><path d="M4 0h28l12 12v44a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#0f9d58"/><path d="M32 0v12h12z" fill="#87ceac"/><rect x="9" y="26" width="30" height="22" rx="1" fill="#fff"/><path d="M9 33.3h30M9 40.6h30M19 26v22" stroke="#0f9d58" stroke-width="2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 64 52"><path d="M0 6a6 6 0 0 1 6-6h16l6 6h30a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="currentColor"/><path d="M0 17h64v29a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#fff" fill-opacity=".18"/></symbol>
+    <symbol id="i-zamek" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 40 50"><path d="M3 1h24l12 12v34a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff" stroke="#d93025" stroke-width="2"/><path d="M27 1v12h12" fill="#fce8e6" stroke="#d93025" stroke-width="2"/><rect x="5" y="27" width="30" height="14" rx="2" fill="#d93025"/><text x="20" y="37.5" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="700" font-size="10.5" fill="#fff">PDF</text></symbol>
+    <symbol id="i-str" viewBox="0 0 44 14"><path d="M1 7h38M33 1.5L40 7l-7 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-kalk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5v2.5M8.5 18.5h.01M12 18.5h.01"/></g></symbol>
+    <symbol id="i-dom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5M12 8.5v4M10 10.5h4"/></g></symbol>
+    <symbol id="i-wymiana" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></g></symbol>
+    <symbol id="i-kal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M14 13.5h4v4h-4z" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12.2l2.8 2.8L16.5 9"/></g></symbol>
+    <symbol id="i-iskry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3l1.7 4.8L16.5 9.5l-4.8 1.7L10 16l-1.7-4.8L3.5 9.5l4.8-1.7zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></g></symbol>
+    <symbol id="i-osoba" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21c1.2-3.8 3.8-6 7-6s5.8 2.2 7 6M19 7v6M16 10h6"/></g></symbol>
+    <symbol id="i-kolumna" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 9h18"/><path d="M15 4v16" stroke-dasharray="2 2.2"/></g></symbol>
+    <symbol id="i-zegar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
+    <symbol id="i-uwaga" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 7.5v6M12 16.5h.01"/></g></symbol>
+    <symbol id="i-telefon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></g></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></g></symbol>
+    <symbol id="i-cofnij" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.5 5.8"/><path d="M4 5v6h6"/></g></symbol>
+  </defs>
+</svg>
+
+<style>
+/* obrazki wspólne dla całej strony: pozycja menu, odpowiedź w okienku, mały arkusz */
+.m{display:inline-flex;max-width:100%;border:1px solid #d3d8e1;border-radius:7px;background:#fff;color:#202124;font:500 13.5px/1.25 Roboto,Arial,sans-serif;box-shadow:0 1px 3px rgba(20,35,70,.14);overflow:hidden;vertical-align:middle;color-scheme:light}
+.m i{flex:none;display:flex;align-items:center;padding:6px 8px;background:#d3e3fd;color:#041e49;font-style:normal;font-weight:600}
+.m b{display:flex;align-items:center;padding:6px 10px;font-weight:500}
+.odp{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border:1px solid #c6cbd4;border-radius:999px;background:#fff;color:#202124;font:500 13px/1.2 Roboto,Arial,sans-serif;white-space:nowrap;color-scheme:light}
+.odp::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#1a73e8;box-shadow:0 0 0 2px #fff,0 0 0 4px #1a73e8}
+.odp.nie::before{background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #80868b}
+.ms{display:grid;width:max-content;max-width:100%;border:1px solid #d5d9e0;border-radius:6px;overflow:hidden;background:#fff;color:#202124;font:12.5px/1.2 Roboto,Arial,sans-serif;color-scheme:light}
+.ms>span{display:flex;align-items:center;min-height:30px;padding:5px 9px;border-right:1px solid #e3e5e8;border-bottom:1px solid #e3e5e8;white-space:nowrap}
+.ms .h{justify-content:center;background:#d9e1f2;color:#1f3764;font-weight:700}
+.ms .d{justify-content:center;background:#f8f9fa;color:#5f6368}
+.ms .y{justify-content:flex-end;background:#fff2cc}
+.ms .yc{justify-content:center;background:#fff2cc}
+.ms .r{justify-content:flex-end;background:#f4cccc;color:#9c0006}
+.ms .rc{justify-content:center;background:#f4cccc;color:#9c0006}
+.ms .w{background:#bebebe;color:#3d3d3d}
+.ms .b{justify-content:center;background:#dbe7f5;color:#1f3764;font-weight:600}
+.ms .g{justify-content:center;background:#f1f1f1}
+.ms .sel{box-shadow:inset 0 0 0 2px #1a73e8}
+.ms .nowa{box-shadow:inset 0 0 0 2px #0f9d58}
+.k{display:block;width:16px;height:16px;border:2px solid #80868b;border-radius:3px;background:#fff}
+.k.on{border-color:#5f6368;background:#5f6368}
+.k.on::after{content:"";display:block;width:4px;height:8px;margin:0 0 0 4px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.str{flex:none;width:44px;height:14px;color:var(--mut)}
+.ic{flex:none;width:24px;height:24px}
+.zolty{display:inline-block;padding:3px 9px;border:1px solid #e3cc80;border-radius:5px;background:#fff2cc;color:#4a3800;font-size:13.5px;font-weight:600;white-space:nowrap}
+.zrzut{margin:0;border:1px solid #d5d9e0;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(20,35,70,.10)}
+.zrzut img{width:100%}
+</style>
+
+<style>
+.granat{background:var(--band);color:#eef2fa}
+.granat h2{color:#fff}
+.lead2{max-width:62ch;margin:0 0 28px;font-size:17px;color:#c9d4ea}
+.trasa{display:grid;gap:10px;align-items:stretch}
+@media(min-width:1000px){.trasa{grid-template-columns:minmax(0,1fr) minmax(190px,.95fr) minmax(0,1fr) minmax(190px,.95fr) minmax(0,1fr)}}
+.stacja{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px 18px;border:2px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.06);text-align:center}
+.obr{position:relative;display:flex;align-items:flex-end;justify-content:center;height:78px;margin-bottom:4px}
+.obr .ark{width:56px;height:70px}
+.obr .fold{width:86px;height:70px}
+.obr .naklad{position:absolute;width:30px;height:38px;left:50%;bottom:30px;margin-left:-15px}
+.obr .klodka{position:absolute;width:30px;height:30px;right:-6px;bottom:-4px;color:#1f3764;filter:drop-shadow(0 0 0 #fff)}
+.obr .pdf{position:absolute;width:34px;height:42px;right:-24px;top:0;transform:rotate(8deg)}
+.stacja b{font-size:19px;color:#fff}
+.stacja small{font-size:14px;line-height:1.35;color:#c9d4ea}
+.lacz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:6px 0}
+.lacz .str{width:60px;height:18px;color:#ffd966}
+@media(max-width:999px){.lacz .str{transform:rotate(90deg);margin:21px 0}}
+@keyframes zapal{0%,8%{border-color:rgba(255,255,255,.14);box-shadow:none}12%,28%{border-color:#ffd966;box-shadow:0 0 0 5px rgba(255,217,102,.22)}34%,100%{border-color:rgba(255,255,255,.14);box-shadow:none}}
+@keyframes strzal{0%,8%{transform:translateX(0)}12%,28%{transform:translateX(8px)}34%,100%{transform:translateX(0)}}
+.trasa .stacja{animation:zapal 10s infinite}
+@media(min-width:1000px){.trasa .lacz .str{animation:strzal 10s infinite}}
+.trasa>:nth-child(2) .str{animation-delay:1.6s}.trasa>:nth-child(3){animation-delay:3.2s}.trasa>:nth-child(4) .str{animation-delay:4.8s}.trasa>:nth-child(5){animation-delay:6.4s}
+.skroty{display:grid;gap:12px 28px;margin:18px 0 0}
+@media(min-width:900px){.skroty{grid-template-columns:1fr 1fr}}
+.skrot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.06)}
+.skrot .ma{width:30px;height:38px}
+.skrot .mf{position:relative;width:46px;height:38px}
+.skrot .mf svg{width:46px;height:38px}
+.skrot .mf .klodka{position:absolute;right:-5px;bottom:-4px;width:20px;height:20px;color:#1f3764}
+.linia{position:relative;display:flex;justify-content:center;align-items:center;min-height:40px}
+.linia::before{content:"";position:absolute;left:0;right:8px;top:50%;border-top:2px solid #ffd966}
+.linia::after{content:"";position:absolute;right:0;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid #ffd966;border-right:0}
+.linia.przer::before{border-top-style:dashed}
+.linia>*{position:relative}
+.skrot small{grid-column:1/-1;font-size:14px;color:#c9d4ea}
+@media(max-width:600px){.skrot .m .szer{display:none}}
+[data-plik=A] .skrot.asy{outline:2px solid #ffd966}
+.tory{display:grid;gap:10px;margin:34px 0 10px}
+.os,.tor{display:grid;gap:10px;align-items:stretch}
+@media(min-width:900px){.os,.tor{grid-template-columns:130px repeat(3,minmax(0,1fr))}}
+.os span{padding:0 4px 8px;border-bottom:2px solid rgba(255,255,255,.25);font-size:14px;font-weight:600;color:#c9d4ea}
+.os span:first-child{border:0}
+[data-plik=A] .os .po{grid-column:span 2}
+@media(max-width:899px){.os{display:none}}
+.kto{display:flex;align-items:center;gap:9px;font-weight:700;color:#fff}
+.kto svg{width:22px;height:28px}
+.zd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,.08)}
+.zd .pdf{width:26px;height:33px}
+.zd.dwa{grid-column:span 2}
+@media(max-width:899px){.zd.dwa{grid-column:auto}.zd::before{content:attr(data-l);width:100%;font-size:13px;font-weight:600;color:#c9d4ea}}
+.kiedy{margin:4px 0 30px;font-size:14px;color:#c9d4ea}
+.okna{display:grid;gap:22px}
+@media(min-width:900px){.okna{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.okna .kol{display:grid;gap:22px}}
+.okno{margin:0}
+.ramka{padding:16px 20px 20px;border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.22);color:#202124;color-scheme:light}
+.ramka-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;font:400 17px/1.3 Roboto,Arial,sans-serif;color:#1f1f1f}
+.ramka-t span:last-child{font-size:20px;color:#5f6368}
+.okno figcaption{margin-top:9px;font-size:14.5px;color:#c9d4ea}
+</style>
+<section class="band granat" id="miesiac">
+  <div class="wrap">
+    <h2>Miesiąc przechodzi przez trzy miejsca</h2>
+    <p class="lead2">Przełączasz go tylko z menu Gabinet. Nic nie ginie.</p>
+    <div class="trasa" role="group" aria-label="Bieżący, potem do dokończenia, potem archiwum">
+      <div class="stacja">
+        <div class="obr"><svg aria-hidden="true" focusable="false" class="ark"><use href="#i-arkusz"/></svg></div>
+        <b>Bieżący</b><small>plik główny<br>tu wpisujesz</small>
+      </div>
+      <div class="lacz">
+        <span class="m"><i>Gabinet</i><b>Zacznij wpisywać nowy miesiąc…</b></span>
+        <svg aria-hidden="true" focusable="false" class="str"><use href="#i-str"/></svg>
+        <span class="odp">Nie, dokończę później</span>
+      </div>
+      <div class="stacja">
+        <div class="obr"><svg aria-hidden="true" focusable="false" class="fold" style="color:#f4b400"><use href="#i-folder"/></svg><svg aria-hidden="true" focusable="false" class="naklad"><use href="#i-arkusz"/></svg></div>
+        <b>Do dokończenia</b><small>odłożony miesiąc<br>dopisujesz zaległe</small>
+      </div>
+      <div class="lacz">
+        <span class="m"><i>Gabinet</i><b>Zamknij miesiąc (podsumowanie)…</b></span>
+        <svg aria-hidden="true" focusable="false" class="str"><use href="#i-str"/></svg>
+      </div>
+      <div class="stacja">
+        <div class="obr"><svg aria-hidden="true" focusable="false" class="fold" style="color:#a8b3c7"><use href="#i-folder"/></svg><svg aria-hidden="true" focusable="false" class="klodka"><use href="#i-zamek"/></svg><svg aria-hidden="true" focusable="false" class="pdf"><use href="#i-pdf"/></svg></div>
+        <b>Archiwum</b><small>tylko podgląd<br>PDF do pobrania</small>
+      </div>
+    </div>
+    <div class="skroty">
+      <div class="skrot asy">
+        <svg aria-hidden="true" focusable="false" class="ma"><use href="#i-arkusz"/></svg>
+        <span class="linia"><span class="odp">Tak, zamknij</span></span>
+        <span class="mf"><svg aria-hidden="true" focusable="false" style="color:#a8b3c7"><use href="#i-folder"/></svg><svg aria-hidden="true" focusable="false" class="klodka"><use href="#i-zamek"/></svg></span>
+        <small>Od razu do archiwum. Tak zwykle zamyka się asystentki.</small>
+      </div>
+      <div class="skrot">
+        <span class="mf"><svg aria-hidden="true" focusable="false" style="color:#a8b3c7"><use href="#i-folder"/></svg><svg aria-hidden="true" focusable="false" class="klodka"><use href="#i-zamek"/></svg></span>
+        <span class="linia przer"><span class="m"><i class="szer">Poprzednie miesiące</i><b>Otwórz do poprawek</b></span></span>
+        <span class="mf"><svg aria-hidden="true" focusable="false" style="color:#f4b400"><use href="#i-folder"/></svg></span>
+        <small>Poprawka po zamknięciu. Potem zamykasz jeszcze raz.</small>
+      </div>
+    </div>
+
+    <div class="tory">
+      <div class="os"><span></span><span>Przez cały miesiąc</span><span class="po">Po jego końcu</span><span data-f="L">Gdy przyjdą faktury</span></div>
+      <div class="tor" data-f="L">
+        <span class="kto"><svg aria-hidden="true" focusable="false"><use href="#i-arkusz"/></svg>Lekarze</span>
+        <div class="zd" data-l="Przez cały miesiąc"><span class="zolty">utarg</span><span class="zolty">reklamacje</span></div>
+        <div class="zd" data-l="Po jego końcu"><span class="m"><i>Gabinet</i><b>Zacznij wpisywać nowy miesiąc…</b></span><span class="odp">Nie, dokończę później</span></div>
+        <div class="zd" data-l="Gdy przyjdą faktury"><span class="zolty">C.WITT</span><span class="zolty">technicy</span><span class="zolty">pozostałe dochody</span><span class="m"><i>Gabinet</i><b>Zamknij miesiąc (podsumowanie)…</b></span><svg class="pdf" role="img" aria-label="PDF"><use href="#i-pdf"/></svg></div>
+      </div>
+      <div class="tor" data-f="A">
+        <span class="kto"><svg aria-hidden="true" focusable="false"><use href="#i-arkusz"/></svg>Asystentki</span>
+        <div class="zd" data-l="Przez cały miesiąc"><span class="zolty">godziny</span><span class="zolty">panoramy</span><span class="zolty">sprzątanie</span></div>
+        <div class="zd dwa" data-l="Po jego końcu"><span class="zolty">brakujące godziny</span><span class="m"><i>Gabinet</i><b>Zamknij miesiąc (podsumowanie)…</b></span><svg class="pdf" role="img" aria-label="PDF"><use href="#i-pdf"/></svg></div>
+      </div>
+    </div>
+    <p class="kiedy">Zamknąć można od ostatniego dnia pracy miesiąca, odłożyć od pierwszego dnia następnego.</p>
+
+    <div class="okna">
+      <div class="kol">
+        <figure class="okno">
+          <div class="ramka"><div class="ramka-t"><span>Zacznij wpisywać nowy miesiąc</span><span>×</span></div>
+          <img src="img/nowy_L.webp" width="470" height="230" alt="Okienko z pytaniem: Czy listopad 2026 jest już skończony? Dwie odpowiedzi: Tak, zamknij albo Nie, dokończę później."></div>
+          <figcaption>Pytanie przy nowym miesiącu.</figcaption>
+        </figure>
+        <figure class="okno">
+          <div class="ramka"><div class="ramka-t"><span>Zamknij miesiąc (podsumowanie)</span><span>×</span></div>
+          <img src="img/zamknij_L.webp" width="470" height="205" alt="Okienko po zamknięciu miesiąca z przyciskiem Pobierz podsumowanie."></div>
+          <figcaption>Po zamknięciu: PDF na jednej stronie.</figcaption>
+        </figure>
+      </div>
+      <figure class="okno">
+        <div class="ramka"><div class="ramka-t"><span>Poprzednie miesiące</span><span>×</span></div>
+        <img src="img/poprzednie_L.webp" width="480" height="449" alt="Lista poprzednich miesięcy: listopad do dokończenia i trzy zamknięte miesiące z przyciskami Otwórz, Pobierz podsumowanie i Otwórz do poprawek."></div>
+        <figcaption>Każdy miesiąc otworzysz, pobierzesz jeszcze raz albo poprawisz.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.kafle{display:grid;gap:18px;margin-top:24px}
+@media(min-width:760px){.kafle{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kafel.pelna{grid-column:1/-1}}
+.kafel{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.wiz{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 16px;min-height:180px;padding:24px 18px;background:var(--soft)}
+.wiz.kol{flex-direction:column}
+@media(max-width:350px){.wiz{padding:18px 10px}.wiz>*{zoom:.9}}
+.opis{padding:14px 20px 18px}
+.opis h3{margin:0 0 3px;font-size:18px;font-weight:700}
+.opis p{margin:0;font-size:15px;color:var(--mut)}
+.pod{display:grid;margin-top:6px;font-size:13px;font-weight:600;color:var(--mut);text-align:center;white-space:nowrap}
+.pod span:not(:empty)::before{content:"↑ ";color:#1a73e8}
+.klawisz{display:grid;place-items:center;width:42px;height:42px;border:1px solid #c6cbd4;border-bottom-width:3px;border-radius:8px;background:#fff;color:#202124;font:700 18px Roboto,Arial,sans-serif;color-scheme:light}
+.rownanie{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font:600 14px/1 Roboto,Arial,sans-serif}
+.rownanie .w{padding:7px 10px;border-radius:6px;color:#202124}
+.rownanie .wy{background:#fff2cc}.rownanie .wr{background:#f4cccc;color:#9c0006}.rownanie .wb{background:#dbe7f5;color:#1f3764}.rownanie .wz{background:#ceead6;color:#0d652d}
+.rownanie .op{color:var(--mut);font-size:18px}
+.leg{display:grid;gap:8px;font-size:14px;color:var(--mut)}
+.leg span{display:flex;align-items:center;gap:8px}
+.leg .pr{display:inline-block;width:18px;height:18px;border-radius:3px;box-shadow:inset 0 0 0 2px #1a73e8;background:#fff2cc}
+.leg .pol{font:700 13px Roboto,Arial,sans-serif;color:var(--ink)}
+.czer{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 18px}
+.czer figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.czer figcaption{font-size:13px;font-weight:600;color:var(--mut)}
+.szare{background:var(--soft)}
+.szare .kafel{background:var(--bg)}
+.szare .wiz{background:light-dark(#eceff4,#1a2233)}
+.wyniki{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.plus{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink)}
+.plus::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ceead6;color:#0d652d;font-weight:800}
+.odejscie{display:grid;gap:8px;width:min(100%,420px)}
+.oo,.rz{display:grid;grid-template-columns:86px minmax(0,1fr) 54px;align-items:center;gap:8px}
+.oo span{font-size:12.5px;color:var(--mut);text-align:center}
+.oo span:nth-child(2){display:flex;justify-content:space-between}
+.rz .lb{font-size:13px;font-weight:600;color:var(--mut)}
+.pas{position:relative;height:30px;border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 6px,light-dark(#cfd5df,#3a4458) 6px 9px) 0 50%/100% 2px no-repeat}
+.pas::after{content:"";position:absolute;left:46%;top:-6px;bottom:-6px;border-left:2px solid #1a73e8}
+.pas.pelny{background:light-dark(#dbe7f5,#24365a)}
+.osoba{position:absolute;top:4px;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:light-dark(#1f3764,#3b68c6);color:#fff;font-size:12.5px;font-weight:600}
+.pas .osoba{left:calc(46% - 74px)}
+.pas.pelny .osoba{left:6px}
+.xx{display:grid;place-items:center;width:24px;height:24px;margin:0 auto;border-radius:50%;background:#fce8e6;color:#c5221f;font-weight:800}
+.pas .xx{position:absolute;left:calc(46% + 8px);top:3px;margin:0}
+.cofnij{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--navy)}
+.cofnij svg{width:18px;height:18px}
+.fan{display:flex;align-items:center;gap:12px}
+.fan .cele{display:grid;gap:6px}
+.tab{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-bottom:2px solid #1a73e8;border-radius:6px 6px 0 0;background:var(--bg);font-size:13.5px;font-weight:600;white-space:nowrap}
+.fan svg{width:46px;height:70px;color:var(--mut)}
+.gdzie{display:grid;gap:8px;font-size:14px}
+.gdzie div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nieb{display:inline-block;padding:3px 9px;border-radius:5px;background:#dbe7f5;color:#1f3764;font-weight:600}
+</style>
+<section class="band" id="na-co-dzien">
+  <div class="wrap">
+    <h2>Na co dzień wpisujesz tylko w żółte pola</h2>
+    <div class="kafle">
+      <article class="kafel" data-f="L">
+        <div class="wiz">
+          <div>
+            <div class="ms" style="grid-template-columns:56px 112px 112px">
+              <span class="h"></span><span class="h" style="grid-column:span 2">Anna Nowak</span>
+              <span class="h">Dzień</span><span class="h">Chirurgia</span><span class="h">Implanty</span>
+              <span class="d">1 wt</span><span class="y">2 400,00 zł</span><span class="y">1 800,00 zł</span>
+              <span class="d">2 śr</span><span class="y sel">1 650,00 zł</span><span class="y"></span>
+            </div>
+            <div class="pod" style="grid-template-columns:56px 112px 112px"><span></span><span>bez implantów</span><span>implanty</span></div>
+          </div>
+        </div>
+        <div class="opis"><h3>Utarg dnia</h3><p>Zacho i perio tak samo: zacho bez perio, perio obok.</p></div>
+      </article>
+      <article class="kafel" data-f="A">
+        <div class="wiz">
+          <span class="klawisz">8</span><svg aria-hidden="true" focusable="false" class="str"><use href="#i-str"/></svg>
+          <div>
+            <div class="ms" style="grid-template-columns:56px 72px 72px 44px">
+              <span class="h"></span><span class="h" style="grid-column:span 3">Marta Zielińska</span>
+              <span class="h">Dzień</span><span class="h">Od</span><span class="h">Do</span><span class="h">P</span>
+              <span class="d">2 pon</span><span class="yc sel">08:00</span><span class="yc">16:00</span><span class="yc">2</span>
+            </div>
+            <div class="pod" style="grid-template-columns:56px 72px 72px 44px"><span></span><span>przyjście</span><span>wyjście</span><span>panoramy</span></div>
+          </div>
+        </div>
+        <div class="opis"><h3>Godziny i panoramy</h3><p>Pełną godzinę wpisujesz samą liczbą.</p></div>
+      </article>
+      <article class="kafel" data-f="L">
+        <div class="wiz kol">
+          <div class="ms" style="grid-template-columns:auto auto">
+            <span class="h">Lekarz</span><span class="h">Kwota zwrotu</span>
+            <span class="yc">Anna Nowak – implanty ▾</span><span class="y">300,00 zł</span>
+          </div>
+          <div class="rownanie"><span class="op">(</span><span class="w wy">utarg</span><span class="op">−</span><span class="w wr">reklamacja</span><span class="op">)</span><span class="op">×</span><span class="w wb">procent</span><span class="op">=</span><span class="w wz">wypłata</span></div>
+        </div>
+        <div class="opis"><h3>Reklamacja</h3><p>Lekarz traci tylko swój procent, resztę gabinet.</p></div>
+      </article>
+      <article class="kafel" data-f="A">
+        <div class="wiz">
+          <div class="ms" style="grid-template-columns:56px 76px 76px 76px">
+            <span class="h">Dzień</span><span class="h">Monika</span><span class="h">Piotr</span><span class="h">Kamila</span>
+            <span class="d">1 pon</span><span class="yc"><i class="k on"></i></span><span class="yc"><i class="k"></i></span><span class="yc"><i class="k"></i></span>
+            <span class="d">2 wt</span><span class="yc"><i class="k"></i></span><span class="yc"><i class="k on"></i></span><span class="yc"><i class="k"></i></span>
+            <span class="d">3 śr</span><span class="yc"><i class="k on"></i></span><span class="yc sel"><i class="k on"></i></span><span class="yc"><i class="k"></i></span>
+          </div>
+          <div class="leg">
+            <span><i class="k on"></i>z grafiku</span>
+            <span><i class="pr"></i>twoja zmiana</span>
+            <span><b class="pol">½ + ½</b>dwie osoby</span>
+          </div>
+        </div>
+        <div class="opis"><h3>Sprzątanie</h3><p>Klikasz tylko to, co było inaczej niż w grafiku.</p></div>
+      </article>
+      <article class="kafel">
+        <div class="wiz">
+          <figure class="zrzut" style="width:min(100%,260px)"><img src="img/dni_L.webp" width="380" height="435" alt="Kalendarz grudnia 2026: niedziele i święta 24–26 grudnia są szare, 31 grudnia kliknięty jako dzień wolny."></figure>
+          <span class="m"><i>Gabinet</i><b>Dni wolne (kalendarz)…</b></span>
+        </div>
+        <div class="opis"><h3>Dzień wolny</h3><p>Niedziele i święta są szare same. Kliknięty dzień zapisze się w obu plikach.</p></div>
+      </article>
+      <article class="kafel">
+        <div class="wiz czer">
+          <figure data-f="L"><div class="ms" style="grid-template-columns:62px 100px"><span class="w" style="justify-content:center">6 niedz</span><span class="r">300,00 zł</span></div><figcaption>kwota w dniu wolnym</figcaption></figure>
+          <figure data-f="L"><div class="ms" style="grid-template-columns:auto 100px"><span class="d">C.WITT</span><span class="r">2 500,00 zł</span></div><figcaption>więcej niż implanty</figcaption></figure>
+          <figure data-f="A"><div class="ms" style="grid-template-columns:64px 64px"><span class="h">Od</span><span class="h">Do</span><span class="rc">09:00</span><span class="rc"></span></div><figcaption>Od bez Do</figcaption></figure>
+          <figure data-f="A"><div class="ms" style="grid-template-columns:64px 64px"><span class="h">Od</span><span class="h">Do</span><span class="rc">16:00</span><span class="rc">08:00</span></div><figcaption>Do przed Od</figcaption></figure>
+          <figure><div class="ms" style="grid-template-columns:52px"><span class="d" style="color:#c5221f;font-weight:700">17</span></div><figcaption>dzień bez wpisów</figcaption></figure>
+        </div>
+        <div class="opis"><h3>Czerwone znaczy: sprawdź</h3></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band szare" id="kiedy">
+  <div class="wrap">
+    <h2>Zmiany robisz bez formuł</h2>
+    <div class="kafle">
+      <article class="kafel">
+        <div class="wiz">
+          <figure class="zrzut" data-f="L" style="width:min(100%,240px)"><img src="img/dodaj_L.webp" width="440" height="610" alt="Okienko Dodaj osobę w pliku lekarzy: grupa Chirurg, imię i nazwisko, robi implanty, procenty i promocja."></figure>
+          <figure class="zrzut" data-f="A1" style="width:min(100%,240px)"><img src="img/dodaj_A.webp" width="440" height="468" alt="Okienko Dodaj osobę w pliku asystentek: grupa asysta na umowie zlecenie, imię i nazwisko, stawka i sposób wypłaty."></figure>
+          <div class="wyniki">
+            <span class="m"><i>Gabinet</i><b>Dodaj osobę…</b></span>
+            <span class="plus">kolumny w Kalendarzu</span>
+            <span class="plus">wiersz w Podsumowaniu</span>
+            <span class="plus" data-f="L">pole C.WITT albo techników</span>
+            <span class="plus" data-f="L">miejsce na liście reklamacji</span>
+            <span class="plus" data-f="A">sposób wypłaty w Stawkach</span>
+          </div>
+        </div>
+        <div class="opis"><h3>Nowa osoba</h3><p>Staje na końcu grupy, od razu ze wszystkimi wyliczeniami.</p></div>
+      </article>
+      <article class="kafel">
+        <div class="wiz kol">
+          <span class="m"><i>Gabinet</i><b>Usuń osobę / cofnij usunięcie…</b></span>
+          <div class="odejscie" role="group" aria-label="Bez wpisów osoba znika od razu, z wpisami zostaje do końca miesiąca">
+            <div class="oo"><span></span><span><span>miesiąc</span><span>dziś</span><span></span></span><span>nowy</span></div>
+            <div class="rz"><span class="lb">bez wpisów</span><span class="pas"><span class="osoba">Agata</span><span class="xx">✕</span></span><span></span></div>
+            <div class="rz"><span class="lb">z wpisami</span><span class="pas pelny"><span class="osoba">Agata</span></span><span class="xx">✕</span></div>
+          </div>
+          <span class="cofnij"><svg aria-hidden="true" focusable="false"><use href="#i-cofnij"/></svg>Cofnij usunięcie – do nowego miesiąca</span>
+        </div>
+        <div class="opis"><h3>Ktoś odchodzi</h3><p>Z wpisami zostaje do końca miesiąca, żeby nie stracić wypłaty.</p></div>
+      </article>
+      <article class="kafel">
+        <div class="wiz kol">
+          <div class="fan">
+            <div class="ms" style="grid-template-columns:auto"><span class="b">Anna Nowak</span></div>
+            <svg viewBox="0 0 46 70" aria-hidden="true"><path d="M2 35C20 35 22 8 40 8M2 35h38M2 35c18 0 20 27 38 27M35 3.5l6 4.5-6 4.5M35 30.5l6 4.5-6 4.5M35 57.5l6 4.5-6 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="cele"><span class="tab">Kalendarz</span><span class="tab">Podsumowanie</span><span class="tab" data-f="L">Reklamacje</span><span class="tab" data-f="A">Sprzątanie</span></div>
+          </div>
+          <div class="gdzie">
+            <div data-f="L"><span class="nieb">procent, promocja</span><svg aria-hidden="true" focusable="false" class="str"><use href="#i-str"/></svg><span class="tab">Chirurdzy</span><span class="tab">Perio + Zacho</span><span class="tab">Zacho</span></div>
+            <div data-f="A"><span class="nieb">stawka, podstawa</span><svg aria-hidden="true" focusable="false" class="str"><use href="#i-str"/></svg><span class="tab">Podsumowanie</span></div>
+            <div data-f="A"><span class="nieb">stawki wspólne, sposób wypłaty</span><svg aria-hidden="true" focusable="false" class="str"><use href="#i-str"/></svg><span class="tab">Stawki</span></div>
+          </div>
+        </div>
+        <div class="opis"><h3>Procent, stawka, nazwisko</h3><p>Zmieniasz w jednym niebieskim polu, reszta bierze to sama. Arkusz ostrzeże – kliknij OK.</p></div>
+      </article>
+      <article class="kafel" data-f="L">
+        <div class="wiz">
+          <div class="ms" style="grid-template-columns:auto auto"><span class="h">Lekarz</span><span class="h">% za implanty</span><span class="g">Jan Wiśniewski</span><span class="b sel">wpisujesz</span></div>
+          <svg aria-hidden="true" focusable="false" class="str"><use href="#i-str"/></svg>
+          <div class="ms" style="grid-template-columns:96px 96px"><span class="h" style="grid-column:span 2">Jan Wiśniewski</span><span class="h">Chirurgia</span><span class="h nowa">Implanty</span><span class="y"></span><span class="y nowa"></span></div>
+        </div>
+        <div class="opis"><h3>Chirurg zaczyna robić implanty</h3><p>Kolumna implantów pojawia się sama.</p></div>
+      </article>
+      <article class="kafel" data-f="A">
+        <div class="wiz">
+          <figure class="zrzut" style="width:min(100%,320px)"><img src="img/grafik_A.webp" width="500" height="306" alt="Okienko Stały grafik sprzątania: trzy osoby i dni od poniedziałku do soboty, jeden dzień oznaczony do zapisania."></figure>
+          <div class="wyniki">
+            <span class="m"><i>Gabinet</i><b>Stały grafik sprzątania…</b></span>
+            <span class="odp">Tak, od dziś</span>
+            <span class="odp nie">Nie, od następnego miesiąca</span>
+          </div>
+        </div>
+        <div class="opis"><h3>Stały grafik sprzątania</h3><p>Minione dni zostają, jak były.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.auto{display:grid;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+@media(min-width:560px){.auto{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:900px){.auto{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.auto li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--soft);font-weight:600;line-height:1.3}
+.ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid light-dark(#d6d6d6,#3d4558);border-radius:10px;background:var(--g);color:var(--navy)}
+.ico svg{width:24px;height:24px}
+.ico .pdf{width:22px;height:28px}
+.ico .ark{width:20px;height:25px}
+</style>
+<section class="band" id="samo">
+  <div class="wrap">
+    <h2>Robi się samo</h2>
+    <ul class="auto">
+      <li><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-kalk"/></svg></span>Wypłaty co do grosza</li>
+      <li data-f="L"><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-dom"/></svg></span>Ile zostaje w gabinecie</li>
+      <li data-f="L"><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-wymiana"/></svg></span>Asysta i sprzątanie z pliku asystentek</li>
+      <li data-f="A"><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-wymiana"/></svg></span>Sumy trafiają do pliku lekarzy</li>
+      <li><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-kal"/></svg></span>Niedziele i święta, także ruchome</li>
+      <li data-f="A"><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>Kratki sprzątania z grafiku</li>
+      <li><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-iskry"/></svg></span>Czysty kalendarz na nowy miesiąc</li>
+      <li><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-zamek"/></svg></span>Zamknięty miesiąc pod ochroną</li>
+      <li><span class="ico"><svg aria-hidden="true" focusable="false" class="pdf"><use href="#i-pdf"/></svg></span>Podsumowanie w PDF na jednej stronie</li>
+      <li><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-osoba"/></svg></span>Nowa osoba z gotowymi wyliczeniami</li>
+      <li data-f="L"><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-kolumna"/></svg></span>Kolumna implantów pokazuje się sama</li>
+      <li data-f="A"><span class="ico"><svg aria-hidden="true" focusable="false"><use href="#i-zegar"/></svg></span>Samo 8 zamienia się w 08:00</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.pomylki{display:grid;gap:16px;margin-top:24px}
+@media(min-width:620px){.pomylki{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:980px){.pomylki{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pk{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pk .wiz{min-height:130px;padding:18px 14px;gap:10px}
+.pk .opis{padding:12px 16px 16px}
+.pk .opis h3{font-size:17px}
+.dlg{width:230px;padding:12px 14px;border-radius:8px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);color:#202124;font:14px/1.3 Roboto,Arial,sans-serif;color-scheme:light}
+.dlg b{display:block;margin-bottom:12px;font-weight:500}
+.dlg .pr{display:flex;justify-content:flex-end;gap:8px}
+.dlg .pr span{padding:6px 12px;border-radius:4px;color:#1a73e8;font-weight:600}
+.dlg .pr .on{background:#1a73e8;color:#fff}
+.dlgpod{display:flex;justify-content:flex-end;gap:12px;width:230px;font-size:12.5px;color:var(--mut)}
+.dlgpod span{text-align:center}
+.znaki3{display:flex;gap:10px}
+.znaki3 span{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:72px;padding:10px 6px;border-radius:10px;background:var(--bg);font-size:13.5px;font-weight:600}
+.znaki3 b{font-size:22px;line-height:1}
+.znaki3 .ok{color:light-dark(#188038,#81c995)}.znaki3 .nie{color:#d93025}
+.urz{display:flex;gap:22px}
+.urz span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13.5px;font-weight:600}
+.urz svg{width:40px;height:40px;color:var(--navy)}
+.urz em{font-style:normal}
+.wrot{display:flex;align-items:center;gap:10px}
+.wrot svg{width:30px;height:30px;color:#1a73e8}
+.folder{position:relative;display:flex;flex-direction:column;gap:6px;padding:28px 14px 12px;border-radius:10px;background:#f4b400;color:#202124;font:600 13.5px Roboto,Arial,sans-serif;color-scheme:light}
+.folder::before{content:"Wypłaty";position:absolute;top:6px;left:14px;font-size:12.5px;color:#5c4400}
+.folder span{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:#fff}
+.folder svg{width:16px;height:20px}
+footer{padding:22px max(5vw,16px) 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band" id="problemy">
+  <div class="wrap">
+    <h2>Gdy coś pójdzie nie tak</h2>
+    <div class="pomylki">
+      <div class="pk">
+        <div class="wiz"><span class="m"><i>Plik</i><b>Historia wersji</b></span></div>
+        <div class="opis"><h3>Cofnij zmianę</h3><p>Po nowym miesiącu: Poprzednie miesiące → Otwórz do poprawek.</p></div>
+      </div>
+      <div class="pk">
+        <div class="wiz kol">
+          <div class="dlg"><b>Uwaga: edytujesz chroniony zakres</b><div class="pr"><span>Anuluj</span><span class="on">OK</span></div></div>
+          <div class="dlgpod"><span>pozostałe pola</span><span>niebieskie i nazwiska</span></div>
+        </div>
+        <div class="opis"><h3>Ostrzeżenie o chronionym polu</h3></div>
+      </div>
+      <div class="pk">
+        <div class="wiz"><div class="znaki3"><span><b>⏳</b>czekaj</span><span><b class="ok">✓</b>gotowe</span><span><b class="nie">✗</b>nie wyszło</span></div></div>
+        <div class="opis"><h3>Znaczki w okienkach</h3></div>
+      </div>
+      <div class="pk">
+        <div class="wiz"><div class="urz"><span><svg aria-hidden="true" focusable="false"><use href="#i-telefon"/></svg><em>wpisy ✓</em><em>menu ✗</em></span><span><svg aria-hidden="true" focusable="false"><use href="#i-laptop"/></svg><em>wszystko ✓</em></span></div></div>
+        <div class="opis"><h3>Telefon i komputer</h3><p>Menu i okienka działają w przeglądarce na komputerze.</p></div>
+      </div>
+      <div class="pk">
+        <div class="wiz"><div class="wrot"><div class="ms" style="grid-template-columns:92px"><span class="g" style="font-weight:700">12.2026</span></div><svg aria-hidden="true" focusable="false"><use href="#i-cofnij"/></svg></div></div>
+        <div class="opis"><h3>Pole wróciło samo</h3><p>Tak ma być: miesiąc zmienia tylko menu<span data-f="A">, a grafik tylko okienko</span>.</p></div>
+      </div>
+      <div class="pk">
+        <div class="wiz"><div class="folder"><span><svg aria-hidden="true" focusable="false"><use href="#i-arkusz"/></svg>Wypłaty lekarzy</span><span><svg aria-hidden="true" focusable="false"><use href="#i-arkusz"/></svg>Wypłaty asystentek</span></div></div>
+        <div class="opis"><h3>Nazwy i folder</h3><p>Nie zmieniaj nazw i trzymaj oba pliki razem.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>Instrukcja do wersji 1 arkuszy.</span><span>Nazwiska, kwoty i godziny na obrazkach są przykładowe.</span></div>
+</footer>
+
+
+<script>
+{
+  const root = document.documentElement;
+  const przyciski = [...document.querySelectorAll('.przelacznik button')];
+  // Kafel bez pary w rzędzie (zależnie od wybranego pliku) zajmuje całą szerokość
+  const wyrownaj = () => {
+    document.querySelectorAll('.kafle').forEach((siatka) => {
+      const widoczne = [...siatka.children].filter((k) => { k.classList.remove('pelna'); return getComputedStyle(k).display !== 'none'; });
+      if (widoczne.length % 2) widoczne[widoczne.length - 1].classList.add('pelna');
+    });
+  };
+  const ustaw = (v) => {
+    root.dataset.plik = v;
+    przyciski.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    try { localStorage.setItem('instrukcja-plik', v); } catch (e) { /* bez pamięci też działa */ }
+    wyrownaj();
+  };
+  let poczatek = 'oba';
+  try { poczatek = localStorage.getItem('instrukcja-plik') || 'oba'; } catch (e) { /* zostaje oba */ }
+  if (!['oba', 'L', 'A'].includes(poczatek)) poczatek = 'oba';
+  ustaw(poczatek);
+  przyciski.forEach((b) => b.addEventListener('click', () => ustaw(b.dataset.v)));
+
+  // Okno arkusza ma stały rozmiar 1120×440 i skaluje się do szerokości kolumny
+  const ekran = document.querySelector('.ekran');
+  const wnetrze = document.querySelector('.ekran-in');
+  const skaluj = () => { if (ekran && wnetrze) wnetrze.style.setProperty('--k', String(ekran.clientWidth / 1120)); };
+  const obserwatorEkranu = new ResizeObserver(skaluj);
+  if (ekran) obserwatorEkranu.observe(ekran);
+  skaluj();
+
+
+  // Pasek przykleja się u góry tylko wtedy, gdy mieści się w jednym rzędzie; kotwice zostawiają na niego miejsce
+  const pasek = document.querySelector('nav.pasek');
+  const dopasujPasek = () => {
+    const jedenRzad = pasek.offsetHeight <= 80;
+    pasek.classList.toggle('przyklejony', jedenRzad);
+    root.style.scrollPaddingTop = (jedenRzad ? pasek.offsetHeight + 8 : 16) + 'px';
+  };
+  if (pasek) { new ResizeObserver(dopasujPasek).observe(pasek); dopasujPasek(); }
+
+  // Zakładka części, którą właśnie widać. Liczone przy przewijaniu, a nie IntersectionObserverem:
+  // w podglądzie strona siedzi w ramce z innego adresu i tam przeglądarka ignoruje rootMargin.
+  const linki = [...document.querySelectorAll('.zakladki a')];
+  const czesci = linki.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let kliknieta = null;
+  let ramka = 0;
+  const zaznacz = () => {
+    ramka = 0;
+    if (!czesci.length) return;
+    let aktywna = czesci[0];
+    for (const c of czesci) if (c.getBoundingClientRect().top <= innerHeight * 0.4) aktywna = c;
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) aktywna = czesci[czesci.length - 1];
+    // po kliknięciu zakładki zostaje ona, dopóki jej część jest u góry ekranu (ważne przy krótkich częściach na dole)
+    if (kliknieta) {
+      const g = kliknieta.getBoundingClientRect().top;
+      if (g > -40 && g < innerHeight * 0.5) aktywna = kliknieta; else kliknieta = null;
+    }
+    linki.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + aktywna.id;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+  const pozniej = () => { if (!ramka) ramka = requestAnimationFrame(zaznacz); };
+  linki.forEach((a) => a.addEventListener('click', () => { kliknieta = document.querySelector(a.getAttribute('href')); pozniej(); }));
+  addEventListener('scroll', pozniej, { passive: true });
+  addEventListener('resize', pozniej);
+  zaznacz();
+}
+</script>
+</body>
+</html>
